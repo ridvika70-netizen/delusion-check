@@ -582,14 +582,14 @@ if run_btn:
             </div> 
             """,
                 unsafe_allow_html=True,)
-                if "required_gross_ctc" in locals():
-        st.code(
-            f"🧠 DelusionCheck Reality Report\n"
-            f"📍 Goal: {custom_location} | {custom_vacation}\n"
-            f"💸 Expected CTC: ₹{int(expected_ctc):,} vs. Actual CTC Needed: ₹{int(required_gross_ctc):,}\n"
-            f"📊 Verdict: {delusion_score}% Delusional — Test yours at delusion-check.streamlit.app",
-            language=None
-        )
+if "required_gross_ctc" in locals():
+    st.code(
+        f"🧠 DelusionCheck Reality Report\n"
+        f"📍 Goal: {custom_location} | {custom_vacation}\n"
+        f"💸 Expected CTC: ₹{int(expected_ctc):,} vs. Actual CTC Needed: ₹{int(required_gross_ctc):,}\n"
+        f"📊 Verdict: {delusion_score}% Delusional — Test yours at delusion-check.streamlit.app",
+        language=None
+    )
 
 st.markdown("---")
 st.subheader("🔍 Forensic Accounting Red-Flag Scanner")
