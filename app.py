@@ -23,14 +23,24 @@ st.components.v1.html("""
 """, height=0)
 st.markdown(
     """ 
-    <style> 
-    /* Original Deep Electric Blue & Midnight Gradient Background */ 
-    .stApp { 
-        background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 40%, #0F2744 70%, #0284C7 100%) !important; 
-        color: #F8FAFC !important; 
-    } 
+  <style>
+    /* Original Deep Electric Blue & Midnight Gradient Background */
+    .stApp {
+        background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 40%, #0F2744 70%, #0284C7 100%) !important;
+        color: #F8FAFC !important;
+    }
+
+    .hero-title {
+        font-size: clamp(1.85rem, 6.2vw, 3.3rem) !important;
+        font-weight: 800;
+        text-align: center;
+        white-space: nowrap;
+        margin-bottom: 0.2rem;
+        color: #FFFFFF;
+    }
+
+    /* Base Text Styling */ 
     
-    /* Base Text Styling */
     p, span, label, div {
         color: #E2E8F0 !important;
         font-weight: 500;
