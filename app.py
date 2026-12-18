@@ -581,7 +581,7 @@ if run_btn:
                 <p style="text-align: center; font-size: 0.85rem; color: #38BDF8;">Created by an 11th Grade Commerce Student (Dad Joke & Book Lover Certified)</p> 
             </div> 
             """,
-                unsafe_allow_html=True,
+                unsafe_allow_html=True,)
 st.code(
     f"🧠 DelusionCheck Reality Report\n"
     f"📍 Goal: {custom_location} | {custom_vacation}\n"
