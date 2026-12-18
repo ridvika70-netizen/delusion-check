@@ -238,7 +238,7 @@ def calculate_required_gross_salary(target_net_takehome):
 # 3. HEADER
 # -----------------------------------------------------------------------------
 st.markdown(
-      '<div class="hero-title">DelusionCheck 🧠</div>', unsafe_allow_html=True
+      '<div class="main-header"><span class="gradient-text">DelusionCheck</span> 🧠</div>', unsafe_allow_html=True
   )
 st.markdown(
     '<div class="sub-header">Why did the bicycle fall over? Because it was two-tired. Why did your budget fall over? Let\'s do the math and find out.</div>',
