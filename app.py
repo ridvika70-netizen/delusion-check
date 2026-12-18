@@ -582,7 +582,7 @@ if run_btn:
             </div> 
             """,
                 unsafe_allow_html=True,)
-st.code(
+                st.code(
     f"🧠 DelusionCheck Reality Report\n"
     f"📍 Goal: {custom_location} | {custom_vacation}\n"
     f"💸 Expected CTC: ₹{expected_ctc:,} vs. Actual CTC Needed: ₹{required_gross_ctc:,}\n"
