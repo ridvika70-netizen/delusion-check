@@ -233,7 +233,7 @@ def calculate_required_gross_salary(target_net_takehome):
 # -----------------------------------------------------------------------------
 # 3. HEADER
 # -----------------------------------------------------------------------------
- st.markdown(
+st.markdown(
       '<div class="hero-title">DelusionCheck 🧠</div>', unsafe_allow_html=True
   )
 st.markdown(
