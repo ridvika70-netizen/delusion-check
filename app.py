@@ -78,14 +78,17 @@ st.markdown(
    /* Header Gradient Title */ 
     .main-header { 
         font-size: clamp(1.95rem, 6.2vw, 3.4rem) !important; 
-        background: linear-gradient(135deg, #38BDF8, #818CF8, #C084FC); 
-        -webkit-background-clip: text; 
-        -webkit-text-fill-color: transparent; 
         font-weight: 900; 
         text-align: center; 
         letter-spacing: -1px; 
         white-space: nowrap;
         margin-bottom: 0px; 
+    }
+    .gradient-text {
+        background: linear-gradient(135deg, #38BDF8, #818CF8, #C084FC) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
     }
     .sub-header { 
         font-size: 1.15rem; 
