@@ -582,8 +582,6 @@ if run_btn:
             </div> 
             """,
                 unsafe_allow_html=True,
-            )
-            st.caption("📸 Screenshot this card and send it to your group chat!")
 st.code(
     f"🧠 DelusionCheck Reality Report\n"
     f"📍 Goal: {custom_location} | {custom_vacation}\n"
@@ -591,6 +589,7 @@ st.code(
     f"📊 Verdict: {delusion_score}% Delusional — Test yours at delusion-check.streamlit.app",
     language=None
 )
+
 st.markdown("---")
 st.subheader("🔍 Forensic Accounting Red-Flag Scanner")
 st.caption("Test whether a company's reported profits are backed by real cash—inspired by corporate collapses like Satyam & Wirecard.")
