@@ -433,9 +433,9 @@ with col_right:
 # 6. ENGINE OUTPUT & ROASTS
 # -----------------------------------------------------------------------------
 if run_btn:
-    if "Mumbai" in city_mult and rent < 25000:
+    if (city_mult >= 1.3 or "mumbai" in custom_location.lower()) and rent < 25000:
         st.warning(f"🚨 Reality Alert: ₹{rent:,}/mo in Mumbai barely rents a balcony! Try at least ₹25,000+ for shared housing.")
-    elif ("Bengaluru" in city_mult or "Tier-1" in city_mult) and rent < 18000:
+    elif city_mult >= 1.15 and rent < 18000:
         st.warning(f"🚨 Reality Alert: ₹{rent:,}/mo in a Tier-1 Metro is super tight—try at least ₹18,000+ for realistic rent.")
     living_cost_monthly = (
         rent + dining_cost + transit_cost + (vacations / 12)
