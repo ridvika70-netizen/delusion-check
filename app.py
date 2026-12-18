@@ -233,9 +233,9 @@ def calculate_required_gross_salary(target_net_takehome):
 # -----------------------------------------------------------------------------
 # 3. HEADER
 # -----------------------------------------------------------------------------
-st.markdown(
-    '<div class="main-header">DelusionCheck 💀</div>', unsafe_allow_html=True
-)
+ st.markdown(
+      '<div class="hero-title">DelusionCheck 🧠</div>', unsafe_allow_html=True
+  )
 st.markdown(
     '<div class="sub-header">Why did the bicycle fall over? Because it was two-tired. Why did your budget fall over? Let\'s do the math and find out.</div>',
     unsafe_allow_html=True,
@@ -433,6 +433,10 @@ with col_right:
 # 6. ENGINE OUTPUT & ROASTS
 # -----------------------------------------------------------------------------
 if run_btn:
+    if "Mumbai" in city_mult and rent < 25000:
+        st.warning(f"🚨 Reality Alert: ₹{rent:,}/mo in Mumbai barely rents a balcony! Try at least ₹25,000+ for shared housing.")
+    elif ("Bengaluru" in city_mult or "Tier-1" in city_mult) and rent < 18000:
+        st.warning(f"🚨 Reality Alert: ₹{rent:,}/mo in a Tier-1 Metro is super tight—try at least ₹18,000+ for realistic rent.")
     living_cost_monthly = (
         rent + dining_cost + transit_cost + (vacations / 12)
     ) * city_mult
@@ -581,7 +585,48 @@ if run_btn:
             )
             st.caption("📸 Screenshot this card and send it to your group chat!")
 
-# Footer
+st.markdown("---")
+st.subheader("🔍 Forensic Accounting Red-Flag Scanner")
+st.caption("Test whether a company's reported profits are backed by real cash—inspired by corporate collapses like Satyam & Wirecard.")
+
+col_fa, col_fb = st.columns(2)
+with col_fa:
+    company_name = st.text_input("Company Name:", "Acme Corp Ltd.")
+    net_profit = st.number_input("Reported Net Profit (₹ Crores):", min_value=1.0, value=500.0, step=10.0)
+    operating_cash_flow = st.number_input("Cash Flow from Operations (₹ Crores):", value=180.0, step=10.0)
+with col_fb:
+    revenue_growth = st.slider("Annual Revenue Growth (%):", -20, 100, 18)
+    receivables_growth = st.slider("Trade Receivables (Unpaid Bills) Growth (%):", -20, 150, 48)
+    debt_to_equity = st.number_input("Debt-to-Equity Ratio:", min_value=0.0, value=2.4, step=0.1)
+
+if st.button("🕵️ RUN FORENSIC AUDIT"):
+    flags = []
+    risk_score = 0
+
+    cash_conversion = operating_cash_flow / net_profit
+    if cash_conversion < 0.70:
+        risk_score += 40
+        flags.append(f"🚩 **Phantom Profit Warning:** Operating Cash Flow is only **{cash_conversion:.0%}** of Net Profit (healthy firms usually convert >80% of profit into real cash).")
+
+    if receivables_growth > revenue_growth + 15:
+        risk_score += 35
+        flags.append(f"🚩 **Channel Stuffing / Fake Sales Clue:** Unpaid Receivables grew **{receivables_growth}%** while Revenue only grew **{revenue_growth}%**—possible inflated billing.")
+
+    if debt_to_equity > 2.0:
+        risk_score += 25
+        flags.append(f"🚩 **High Leverage Distress:** Debt-to-Equity ratio is **{debt_to_equity:.1f}x**, increasing bankruptcy and accounting manipulation pressure.")
+
+    if risk_score >= 60:
+        st.error(f"🚨 HIGH FORENSIC RISK ({risk_score}/100) — {company_name} shows severe earnings-manipulation red flags!")
+    elif risk_score >= 30:
+        st.warning(f"⚠️ MODERATE FORENSIC RISK ({risk_score}/100) — {company_name} warrants deeper balance-sheet scrutiny.")
+    else:
+        st.success(f"✅ CLEAN CASH QUALITY ({risk_score}/100) — {company_name}'s profits are backed by real operating cash flow.")
+
+    for flag in flags:
+        st.markdown(flag)
+    if not flags:
+        st.write("No major accrual, receivables, or leverage anomalies detected.")# Footer
 st.markdown("---")
 st.caption(
     "DelusionCheck v3.3 | Commerce & Financial Literacy Initiative | Built with Python & Streamlit"
